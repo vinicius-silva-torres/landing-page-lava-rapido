@@ -322,12 +322,6 @@ nav.cabecalho a.btn-menu-destaque {
   left: 6px;
 }
 
-.boina-giratoria {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: girarBoinaSuave 1.6s linear infinite;
-}
-
 .caixa-politriz.polindo .maquina-politriz {
   left: 0%;
 }
@@ -338,39 +332,34 @@ nav.cabecalho a.btn-menu-destaque {
   overflow: visible;
 }
 
-.boina-giratoria {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: girarBoinaSuave 2s linear infinite;
-}
-
-.caixa-politriz.polindo .boina-giratoria {
-  transition: width 0.35s ease;
-}
-
-.boina-espuma {
-  fill: #e7fffd;
-  stroke: #b8f7f5 ;
-  stroke-width: 2.5;
-  stroke-dasharray: 7 3;
-}
-
-.boina-ranhuras {
+.jato-lavadora path {
   fill: none;
-  stroke: #57dbdb;
-  stroke-width: 2.5;
+  stroke: #a6fff9;
+  stroke-width: 2.4;
+  stroke-linecap: round;
   stroke-dasharray: 5 5;
+  animation: fluxoJatoLavadora .45s linear infinite;
 }
 
-.boina-prato {
-  fill: #142b35;
-  stroke: #374151;
-  stroke-width: 1.5;
+.jato-lavadora path:not(:nth-child(2)) {
+  stroke: var(--destaque);
+  stroke-width: 1.7;
+  animation-delay: -.15s;
 }
 
-.boina-eixo {
-  stroke: rgba(82, 228, 220, 0.45);
-  stroke-width: 1.5;
+@keyframes fluxoJatoLavadora {
+  from {
+    stroke-dashoffset: 10;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jato-lavadora path {
+    animation: none;
+  }
 }
 
 .corpo-maquina {
@@ -392,19 +381,8 @@ nav.cabecalho a.btn-menu-destaque {
   stroke-linecap: round;
 }
 
-.parafuso-centro {
+.bico-lavadora {
   fill: var(--makita-trava);
-  stroke: #28606c;
-  stroke-width: 1;
-}
-
-@keyframes girarBoinaSuave {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 .titulo-2 {
